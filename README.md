@@ -267,4 +267,4 @@ Casos típicos:
 
 ## Licencia
 
-No se ha definido una licencia explícita en el repositorio.
+Este proyecto está licenciado bajo la licencia **MIT**. Consulta el archivo [`LICENSE`](./LICENSE) para el texto completo.
