@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Ferreteria API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección para probar Users y Products"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"age\": 30,\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"secret\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] } },
+          "response": []
+        },
+        {
+          "name": "Filter Users",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/users/filter?name=doe&age=20", "host": ["{{baseUrl}}"], "path": ["users", "filter"], "query": [ {"key": "name", "value": "doe"}, {"key": "age", "value": "20"} ] } },
+            "response": []
+        },
+        {
+          "name": "Get User By Id",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}"] } },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Updated\",\n  \"age\": 31,\n  \"email\": \"john.updated@example.com\",\n  \"password\": \"secret2\"\n}" }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}"] } },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] },
+            "body": { "mode": "raw", "raw": "{\n  \"sku\": \"HAM-16OZ-STAN001\",\n  \"name\": \"Martillo 16oz mango fibra\",\n  \"brand\": \"Stanley\",\n  \"category\": \"Herramientas\",\n  \"unit\": \"pz\",\n  \"price\": 12990,\n  \"cost\": 8500,\n  \"stock\": 24,\n  \"minStock\": 5,\n  \"tags\": [\"martillo\", \"obrero\"],\n  \"attributes\": [{ \"key\": \"peso\", \"value\": \"16oz\" }]\n}" }
+          },
+          "response": []
+        },
+        {
+          "name": "List Products",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] } },
+          "response": []
+        },
+        {
+          "name": "Search Products q",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/products?q=martillo&minStockAlert=true&limit=10&skip=0", "host": ["{{baseUrl}}"], "path": ["products"], "query": [ {"key": "q", "value": "martillo"}, {"key": "minStockAlert", "value": "true"}, {"key": "limit", "value": "10"}, {"key": "skip", "value": "0"} ] } },
+          "response": []
+        },
+        {
+          "name": "Get Product By Id",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}"] } },
+          "response": []
+        },
+        {
+          "name": "Patch Product",
+          "request": {
+            "method": "PATCH",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 13990,\n  \"stock\": 30\n}" }
+          },
+          "response": []
+        },
+        {
+          "name": "Adjust Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/products/{{productId}}/adjust-stock", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}", "adjust-stock"] },
+            "body": { "mode": "raw", "raw": "{\n  \"amount\": -2\n}" }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product (soft)",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}"] } },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
