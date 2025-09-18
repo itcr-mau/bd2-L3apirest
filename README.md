@@ -10,7 +10,7 @@ Escuela de Ingeniería en Computación
 
 **Estudiante**: Mauricio González Prendas  
 **Carné**: 2024143009  
-**Correo**: m.gonzalez.9@estudiantec.cr  
+**Correo**: `m.gonzalez.9@estudiantec.cr`
 
 ## Datos para probar
 
@@ -80,7 +80,6 @@ Archivo `.env` de ejemplo (copiar desde `.env.example` y luego editar credencial
 PORT=3000
 MONGODB_URI=mongodb+srv://<usuario>:<password>@<cluster>/<DatabaseName>?retryWrites=true&w=majority
 ```
-
 
 | Variable | Descripción | Obligatoria | Ejemplo |
 |----------|-------------|-------------|---------|
@@ -207,7 +206,6 @@ PATCH /api/products/<<id>>/adjust-stock
 ```json
 { "amount": -2 }
 ```
-
 
 ## Soft delete (Products)
 
